@@ -1,0 +1,96 @@
+# MOSS 额度监控台 - Cordis 插件挂载配置
+# 将此文件合并到主配置的 plugins 部分即可启用
+
+plugins:
+  # 核心插件 - MOSS 额度监控台
+  moss-monitor:
+    # 全局设置
+    globalPollIntervalMs: 600000        # 全局轮询间隔(毫秒)，默认 10 分钟
+    defaultPosition:                    # 窗口默认位置
+      x: 20
+      y: 80
+    overlapOffset: 30                   # 多窗口重叠偏移量
+    showInConversations: true           # 在会话中显示悬浮窗口
+
+    # 窗口列表（可预配置，也可在设置面板中图形化添加）
+    windows: []
+    # 示例预配置：
+    # - name: "OpenAI 主账号"
+    #   baseUrl: "https://api.openai.com"
+    #   apiKey: "${OPENAI_API_KEY}"
+    #   account: "user@example.com"
+    #   password: "${OPENAI_PASSWORD}"
+    #   model: "gpt-4"
+    #   protocol: "openai"
+    #   balanceEndpoint: "/v1/dashboard/billing/credit_grants"
+    #   pollIntervalMs: 600000
+    #   isEnabled: true
+    #
+    # - name: "Azure OpenAI"
+    #   baseUrl: "https://your-resource.openai.azure.com"
+    #   apiKey: "${AZURE_API_KEY}"
+    #   account: ""
+    #   password: ""
+    #   model: "gpt-35-turbo"
+    #   protocol: "openai"
+    #   balanceEndpoint: "/v1/dashboard/billing/credit_grants"
+    #   pollIntervalMs: 300000
+    #   isEnabled: true
+
+# === 使用说明 ===
+#
+# 1. 安装插件后，在 DSH 设置面板中会出现「额度查询窗口」选项卡
+#
+# 2. 点击「添加新窗口」按钮，在弹窗中填写：
+#    - 窗口名称（必填，如：OpenAI 主账号、Azure、自建代理等）
+#    - Base URL（必填，API 基础地址）
+#    - API Key（必填，密钥）
+#    - 模型名称（必填，用于标识）
+#    - 协议类型：OpenAI Completions / OpenAI Chat
+#    - 余额查询端点（默认 /v1/dashboard/billing/credit_grants）
+#    - 账号/密码（可选，仅作备注）
+#    - 轮询间隔（分钟，默认 10）
+#    - 启用开关
+#
+# 3. 保存后，窗口会自动：
+#    - 测试连接（可点击「测试连接」按钮）
+#    - 开始定时轮询余额
+#    - 在每个会话的左上角显示悬浮卡片
+#
+# 4. 会话中的悬浮窗口特性：
+#    - 多窗口重叠摆放，鼠标悬停自动展开显示所有
+#    - 可拖拽移动位置，拖拽边缘调整大小
+#    - 双击标题栏最小化为顶部紧凑徽章
+#    - 点击徽章展开详情，再次点击恢复
+#    - 点击 ✕ 仅隐藏窗口（配置保留，可在设置面板重新启用）
+#    - 额度 < 20% 时数字变红闪烁，进度条变色
+#
+# 5. 设置面板功能：
+#    - 查看所有窗口状态、余额、配置详情
+#    - 编辑/删除/启用禁用窗口
+#    - 一键测试连接
+#    - 全局开关：控制是否在会话中显示
+#
+# 6. 环境变量建议（在 .env 或启动脚本中）：
+#    OPENAI_API_KEY=sk-xxx
+#    AZURE_API_KEY=xxx
+#    CUSTOM_API_KEY=xxx
+#
+# 7. 前端资源自动加载（package.json 已声明）：
+#    - dist/client.js (会话悬浮窗口)
+#    - dist/settings.js (设置面板)
+#    - dist/client.css (统一样式)
+
+# === API 端点（供前端调用）===
+# GET  /plugin/moss-monitor/settings           - 获取完整设置
+# GET  /plugin/moss-monitor/windows            - 列出所有窗口
+# POST /plugin/moss-monitor/windows            - 添加窗口
+# GET  /plugin/moss-monitor/windows/:id        - 获取单个窗口
+# PATCH /plugin/moss-monitor/windows/:id       - 更新窗口
+# DELETE /plugin/moss-monitor/windows/:id      - 删除窗口
+# POST /plugin/moss-monitor/windows/:id/toggle - 启用/禁用
+# POST /plugin/moss-monitor/windows/:id/refresh - 手动刷新余额
+# POST /plugin/moss-monitor/windows/:id/test   - 测试连接
+# GET  /plugin/moss-monitor/balances           - 获取所有余额
+# GET  /plugin/moss-monitor/window-states      - 获取窗口状态
+# PATCH /plugin/moss-monitor/window-states/:id - 更新窗口位置/大小

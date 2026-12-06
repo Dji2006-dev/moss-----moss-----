@@ -1,0 +1,34 @@
+{
+  "name": "moss-monitor",
+  "version": "1.0.0",
+  "description": "MOSS额度监控台 - 设置集成、多窗口管理、会话内悬浮显示",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "lint": "eslint src --ext .ts,.tsx"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-rnd": "^10.4.11"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "cordis": "^4.0.0"
+  },
+  "dsh": {
+    "plugin": {
+      "entry": "dist/index.js",
+      "client": "dist/client.js",
+      "styles": ["dist/client.css"],
+      "settings": "dist/settings.js"
+    }
+  }
+}
